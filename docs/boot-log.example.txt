@@ -1,0 +1,25 @@
+# First boot of the backend container on an empty database volume:
+#   cp .env.example .env && docker compose up --build   (then: docker compose logs backend)
+# Logs are buffered until the application has initialised, so every line of the
+# startup carries the same timestamp. Format: LOGGING_FORMAT=json, LOG_LEVEL=log.
+{"ts":"2026-10-26T18:54:40.387Z","level":"info","context":"ApplicationBootstrap","message":"Migrations applied: InitialSchema1791412305082"}
+{"ts":"2026-10-26T18:54:40.388Z","level":"info","context":"RagCorpusRevisionService","event":"rag_corpus_revision_bumped","reason":"dataset-import-sync","revision":2}
+{"ts":"2026-10-26T18:54:40.388Z","level":"info","context":"SeedRunner","message":"Seed completed from ./seeds: threat types 18 (+18), regions 92 (+92), aliases 240 (+240), rules 99 (+99), sources 4 (+4), contracts 3 (+3), rag corpus 141 (+141)"}
+{"ts":"2026-10-26T18:54:40.388Z","level":"info","context":"ApplicationBootstrap","message":"Indexes built: 332 location phrases over 92 regions, 99 detection rules"}
+{"ts":"2026-10-26T18:54:40.388Z","level":"info","context":"OfficialAlertPublisher","event":"official_alert_changed","source":"demo","regionCode":"LAKESHIRE","alertType":"SEVERE_WEATHER","alertLevel":"RED","active":true,"version":1}
+{"ts":"2026-10-26T18:54:40.388Z","level":"info","context":"OfficialAlertPublisher","event":"official_alert_changed","source":"demo","regionCode":"EASTMARCH","alertType":"FLOOD","alertLevel":"YELLOW","active":true,"version":1}
+{"ts":"2026-10-26T18:54:40.388Z","level":"info","context":"ApplicationBootstrap","message":"Official alert provider 'demo' started (0 region states restored)"}
+{"ts":"2026-10-26T18:54:40.388Z","level":"info","context":"ApplicationBootstrap","message":"No source adapter enabled (TELEGRAM_ENABLED=false); messages arrive through POST /api/v1/demo/messages"}
+{"ts":"2026-10-26T18:54:40.388Z","level":"info","context":"ApplicationBootstrap","message":"Background workers started: threat-expiration, info-expiration, failed-message-retry, rag-capture-shadow (disabled: official-all-clear)"}
+{"ts":"2026-10-26T18:54:40.389Z","level":"info","context":"Bootstrap","message":"Listening on 0.0.0.0:4100 with routes under /api/v1 (Swagger UI at /docs), started in 7295 ms"}
+
+# Restart with unchanged seeds (here: docker compose up -d after setting
+# OFFICIAL_ALERT_WEBHOOK_SECRET in .env recreated the backend, so the webhook
+# opens next to the demo timeline): every seed step is a no-op and the corpus
+# bootstrap is skipped by its inputs hash.
+{"ts":"2026-10-26T18:55:07.137Z","level":"info","context":"SeedRunner","message":"Seed completed from ./seeds: threat types 18 (unchanged), regions 92 (unchanged), aliases 240 (unchanged), rules 99 (unchanged), sources 4 (unchanged), contracts 3 (unchanged), rag corpus 141 (unchanged)"}
+{"ts":"2026-10-26T18:55:07.138Z","level":"info","context":"ApplicationBootstrap","message":"Indexes built: 332 location phrases over 92 regions, 99 detection rules"}
+{"ts":"2026-10-26T18:55:07.138Z","level":"info","context":"ApplicationBootstrap","message":"Official alert provider 'demo+webhook' started (2 region states restored)"}
+{"ts":"2026-10-26T18:55:07.138Z","level":"info","context":"ApplicationBootstrap","message":"No source adapter enabled (TELEGRAM_ENABLED=false); messages arrive through POST /api/v1/demo/messages"}
+{"ts":"2026-10-26T18:55:07.138Z","level":"info","context":"ApplicationBootstrap","message":"Background workers started: threat-expiration, info-expiration, failed-message-retry, rag-capture-shadow (disabled: official-all-clear)"}
+{"ts":"2026-10-26T18:55:07.138Z","level":"info","context":"Bootstrap","message":"Listening on 0.0.0.0:4100 with routes under /api/v1 (Swagger UI at /docs), started in 409 ms"}
