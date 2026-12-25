@@ -1,0 +1,156 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-unit:
+    name: Backend unit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ebalumba-back
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: ebalumba-back/.nvmrc
+          cache: npm
+          cache-dependency-path: ebalumba-back/package-lock.json
+      - run: npm ci
+      # `npm run lint` applies fixes; CI only reports.
+      - run: npm run lint:check
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run build
+      # Includes the generated-file specs: docs/understanding-graph.md and its
+      # README copy, the env reference, the world files and the seed checks.
+      - run: npm test -- --ci
+      - run: npm run docs:env -- --check
+
+  backend-pg:
+    name: Backend PostgreSQL and e2e
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ebalumba-back
+    # The compose postgres service reads POSTGRES_USER, POSTGRES_PASSWORD and
+    # POSTGRES_DB from this environment too, so the specs and the container
+    # share one set of credentials.
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5433"
+      POSTGRES_USER: ebalumba
+      POSTGRES_PASSWORD: ebalumba
+      POSTGRES_DB: ebalumba
+      REDIS_HOST: 127.0.0.1
+      REDIS_PORT: "6380"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: ebalumba-back/.nvmrc
+          cache: npm
+          cache-dependency-path: ebalumba-back/package-lock.json
+      - run: npm ci
+      # Service containers cannot be built inside the job, so the database
+      # comes from the compose file itself: same image build, init script,
+      # credentials (a superuser, so the e2e and drift specs can create their
+      # it_* databases), ports and health checks as a local stack.
+      - name: Start PostgreSQL and Redis
+        working-directory: .
+        run: docker compose up --detach --build --wait postgres redis
+      - run: npm run migration:run
+      - run: npm run test:pg-integration -- --ci
+      # The demo scenario e2e spec boots the application on its own database
+      # with its own webhook secret and bag-of-words embeddings: no model
+      # download, no API key.
+      - run: npm run test:e2e -- --ci
+      - name: Container logs
+        if: failure()
+        working-directory: .
+        run: docker compose logs postgres redis
+      - name: Stop containers
+        if: always()
+        working-directory: .
+        run: docker compose down --volumes
+
+  docker:
+    name: Docker stack and demo scenario
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OFFICIAL_ALERT_WEBHOOK_SECRET: ci-webhook-secret
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: ebalumba-back/.nvmrc
+          cache: npm
+          cache-dependency-path: ebalumba-back/package-lock.json
+      # The quick start: builds the backend image (including the embedding
+      # model prefetch) and boots it on an empty database, which applies the
+      # migrations, seeds and stores the labeled RAG corpus with the real
+      # model. `--wait` returns once every service is healthy: the backend's
+      # healthcheck asks /api/v1/health, which answers 200 only on a usable
+      # database.
+      - name: Start the stack
+        run: docker compose up --detach --build --wait --wait-timeout 600
+      - name: Install the CLI
+        working-directory: ebalumba-back
+        run: npm ci
+      # The scenario reads OFFICIAL_ALERT_WEBHOOK_SECRET from the job env.
+      - name: Demo scenario
+        working-directory: ebalumba-back
+        run: npm run demo:scenario -- --fast
+      - name: Golden evaluation (acceptance gate)
+        run: >-
+          docker compose exec -T --env CODE_REVISION=${{ github.sha }}
+          backend node dist/cli/cli.js rag:eval --golden
+      - name: Container logs
+        if: failure()
+        run: docker compose logs
+      - name: Stop containers
+        if: always()
+        run: docker compose down --volumes
+
+  flutter:
+    name: Flutter client
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ebalumba-front
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
+
+  audit:
+    name: Repository audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: ebalumba-back/.nvmrc
+      - run: node tools/audit-banned-terms.mjs
+      - run: node tools/check-markdown-links.mjs

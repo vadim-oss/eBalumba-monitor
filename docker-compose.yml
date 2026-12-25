@@ -1,0 +1,100 @@
+name: ebalumba
+
+services:
+  postgres:
+    build:
+      context: ./docker/postgres
+    image: ebalumba/postgres:16-postgis-pgvector
+    # The same three variables configure the backend service below; set them
+    # in .env to change the credentials (before the volume is first created).
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ebalumba}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ebalumba}
+      POSTGRES_DB: ${POSTGRES_DB:-ebalumba}
+    # Published on the host loopback only (see docs/operations.md, Exposure).
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" && psql -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -tAc \"SELECT 1 FROM pg_available_extensions WHERE name = 'vector'\" | grep -q 1 && psql -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -tAc \"SELECT 1 FROM pg_available_extensions WHERE name = 'postgis'\" | grep -q 1",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    ports:
+      - "127.0.0.1:6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./ebalumba-back
+    # Redis is only the LLM answer cache (the backend falls back to memory
+    # while it is unreachable), so the backend waits for it to start, not to
+    # be healthy. The cache is on by default here; it is used only once
+    # AI_ENABLED=true.
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    # Variables equal to their schema default are not repeated here.
+    environment:
+      NODE_ENV: production
+      # Inside the container; the port mapping below keeps it on the host loopback.
+      HOST: 0.0.0.0
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-ebalumba}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ebalumba}
+      POSTGRES_DB: ${POSTGRES_DB:-ebalumba}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      AI_ENABLED: ${AI_ENABLED:-false}
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_GEMINI_API_KEY: ${AI_GEMINI_API_KEY:-}
+      AI_OPENAI_API_KEY: ${AI_OPENAI_API_KEY:-}
+      AI_ANTHROPIC_API_KEY: ${AI_ANTHROPIC_API_KEY:-}
+      AI_FALLBACK_PROVIDER: ${AI_FALLBACK_PROVIDER:-none}
+      AI_FALLBACK_MODEL: ${AI_FALLBACK_MODEL:-}
+      AI_CACHING_ENABLED: ${AI_CACHING_ENABLED:-true}
+      AI_OLLAMA_BASE_URL: http://ollama:11434
+      LOG_LEVEL: ${LOG_LEVEL:-log}
+      OFFICIAL_ALERT_PROVIDER: ${OFFICIAL_ALERT_PROVIDER:-demo}
+      OFFICIAL_ALERT_WEBHOOK_SECRET: ${OFFICIAL_ALERT_WEBHOOK_SECRET:-}
+      RAG_RETRIEVAL_MODE: ${RAG_RETRIEVAL_MODE:-vector}
+      AI_EMBEDDING_PROVIDER: ${AI_EMBEDDING_PROVIDER:-local}
+      AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-}
+      LANGSMITH_TRACING: ${LANGSMITH_TRACING:-false}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-ebalumba}
+      LANGSMITH_ENDPOINT: ${LANGSMITH_ENDPOINT:-}
+    ports:
+      - "127.0.0.1:4100:4100"
+    # Health comes from the image's HEALTHCHECK (GET /api/v1/health, 503 while
+    # the database is unusable); its start period covers the first boot, which
+    # seeds the database and stores the labeled RAG corpus.
+
+  ollama:
+    image: ollama/ollama:0.40.11
+    profiles: ["ollama"]
+    ports:
+      - "127.0.0.1:11435:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  postgres_data:
+  ollama_data:
