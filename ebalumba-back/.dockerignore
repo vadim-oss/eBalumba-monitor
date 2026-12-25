@@ -1,0 +1,22 @@
+# Build context of the backend image. The build stage copies the context and
+# runs `nest build` (tsconfig.build.json leaves the specs under src out), the
+# model stage runs scripts/prefetch-embedding-model.cjs, and the runtime stage
+# takes dist, seeds and the package files. No stage uses the entries below.
+node_modules
+dist
+.git
+.env
+.env.*
+*.log
+# Local logs, reports and caches: not used at runtime.
+# The image fetches its embedding model at build time (see Dockerfile).
+logs
+reports
+coverage
+.cache
+.jest-cache
+# The e2e suite, repository tools and documentation.
+test
+tools
+docs
+*.md

@@ -1,0 +1,42 @@
+[
+  {
+    "externalId": "arcadia-emergency-wire",
+    "name": "Arcadia Emergency Wire",
+    "type": "HTTP_API",
+    "kind": "OFFICIAL",
+    "trustWeight": 0.95,
+    "defaultRegionCode": "ARCADIA",
+    "enabled": true,
+    "signatures": ["Arcadia Emergency Wire | official bulletin"]
+  },
+  {
+    "externalId": "northfield-watch",
+    "name": "Northfield Watch",
+    "type": "HTTP_API",
+    "kind": "COMMUNITY",
+    "trustWeight": 0.6,
+    "defaultRegionCode": "NORTHFIELD",
+    "enabled": true,
+    "signatures": ["-- Northfield Watch"]
+  },
+  {
+    "externalId": "lakeshire-spotters",
+    "name": "Lakeshire Spotters",
+    "type": "HTTP_API",
+    "kind": "COMMUNITY",
+    "trustWeight": 0.55,
+    "defaultRegionCode": "LAKESHIRE",
+    "enabled": true,
+    "signatures": ["Follow Lakeshire Spotters for live updates"]
+  },
+  {
+    "externalId": "harbour-neighbours",
+    "name": "Harbour Neighbours",
+    "type": "HTTP_API",
+    "kind": "COMMUNITY",
+    "trustWeight": 0.4,
+    "defaultRegionCode": "LAKESHIRE_HARBOUR",
+    "enabled": true,
+    "signatures": []
+  }
+]

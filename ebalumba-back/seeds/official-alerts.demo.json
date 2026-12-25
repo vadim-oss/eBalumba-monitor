@@ -1,0 +1,31 @@
+{
+  "events": [
+    {
+      "atSec": 0,
+      "regionCode": "LAKESHIRE",
+      "alertType": "SEVERE_WEATHER",
+      "level": "RED",
+      "active": true
+    },
+    {
+      "atSec": 240,
+      "regionCode": "LAKESHIRE",
+      "alertType": "SEVERE_WEATHER",
+      "level": "YELLOW",
+      "active": true
+    },
+    {
+      "atSec": 360,
+      "regionCode": "LAKESHIRE",
+      "alertType": "SEVERE_WEATHER",
+      "active": false
+    },
+    {
+      "atSec": 0,
+      "regionCode": "EASTMARCH",
+      "alertType": "FLOOD",
+      "level": "YELLOW",
+      "active": true
+    }
+  ]
+}

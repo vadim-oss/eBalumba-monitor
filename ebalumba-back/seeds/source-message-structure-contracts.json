@@ -1,0 +1,23 @@
+[
+  {
+    "sourceType": "HTTP_API",
+    "sourceExternalId": "arcadia-emergency-wire",
+    "contractCode": "WIRE_STATUS_V1",
+    "contractVersion": "1",
+    "enabled": true
+  },
+  {
+    "sourceType": "HTTP_API",
+    "sourceExternalId": "arcadia-emergency-wire",
+    "contractCode": "WIRE_HEADER_LIST_V1",
+    "contractVersion": "1",
+    "enabled": true
+  },
+  {
+    "sourceType": "HTTP_API",
+    "sourceExternalId": "arcadia-emergency-wire",
+    "contractCode": "WIRE_OFFICIAL_RELAY_V1",
+    "contractVersion": "1",
+    "enabled": true
+  }
+]

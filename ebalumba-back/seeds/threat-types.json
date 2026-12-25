@@ -1,0 +1,20 @@
+[
+  { "type": "RADIATION", "parent": null, "label": "Radiation", "speechLabel": "radiation hazard", "icon": "radiation", "color": "#2E86DE", "ttlMinutes": 60, "defaultSound": "hazard_alarm", "severity": 100 },
+  { "type": "HAZMAT", "parent": null, "label": "Hazardous materials", "speechLabel": "hazardous materials", "icon": "science", "color": "#8E44AD", "ttlMinutes": 60, "defaultSound": "hazard_alarm", "severity": 98 },
+  { "type": "FLOOD_FLASH", "parent": "FLOOD", "label": "Flash flood", "speechLabel": "flash flood", "icon": "flood", "color": "#1F618D", "ttlMinutes": 20, "defaultSound": "hazard_alarm", "severity": 95 },
+  { "type": "FLOOD_COASTAL", "parent": "FLOOD", "label": "Coastal flood", "speechLabel": "coastal flood", "icon": "flood", "color": "#2471A3", "ttlMinutes": 20, "defaultSound": "hazard_alert", "severity": 94 },
+  { "type": "FLOOD_SURGE", "parent": "FLOOD", "label": "Storm surge", "speechLabel": "storm surge", "icon": "flood", "color": "#154360", "ttlMinutes": 20, "defaultSound": "hazard_alarm", "severity": 93 },
+  { "type": "FLOOD_RIVER", "parent": "FLOOD", "label": "River flood", "speechLabel": "river flood", "icon": "flood", "color": "#2980B9", "ttlMinutes": 25, "defaultSound": "hazard_alert", "severity": 91 },
+  { "type": "FLOOD", "parent": null, "label": "Flood", "speechLabel": "flood", "icon": "flood", "color": "#3498DB", "ttlMinutes": 30, "defaultSound": "hazard_alert", "severity": 90 },
+  { "type": "STORM_TORNADO", "parent": "STORM", "label": "Tornado", "speechLabel": "tornado", "icon": "tornado", "color": "#16A085", "ttlMinutes": 45, "defaultSound": "hazard_alarm", "severity": 88 },
+  { "type": "ROAD_INCIDENT", "parent": null, "label": "Road incident", "speechLabel": "road incident", "icon": "car_crash", "color": "#C0392B", "ttlMinutes": 25, "defaultSound": "hazard_alert", "severity": 86 },
+  { "type": "WILDFIRE", "parent": null, "label": "Wildfire", "speechLabel": "wildfire", "icon": "local_fire_department", "color": "#D35400", "ttlMinutes": 25, "defaultSound": "hazard_alarm", "severity": 85 },
+  { "type": "STORM_HAIL", "parent": "STORM", "label": "Hail", "speechLabel": "hail", "icon": "thunderstorm", "color": "#1ABC9C", "ttlMinutes": 20, "defaultSound": "hazard_alert", "severity": 83 },
+  { "type": "STORM_WIND", "parent": "STORM", "label": "High winds", "speechLabel": "high winds", "icon": "air", "color": "#2ECC71", "ttlMinutes": 45, "defaultSound": "hazard_alert", "severity": 80 },
+  { "type": "STORM", "parent": null, "label": "Storm", "speechLabel": "storm", "icon": "thunderstorm", "color": "#FF6B6B", "ttlMinutes": 45, "defaultSound": "hazard_alert", "severity": 75 },
+  { "type": "STORM_LIGHTNING", "parent": "STORM", "label": "Lightning", "speechLabel": "lightning", "icon": "bolt", "color": "#27AE60", "ttlMinutes": 60, "defaultSound": "hazard_silent", "severity": 72 },
+  { "type": "OUTAGE", "parent": null, "label": "Utility outage", "speechLabel": "utility outage", "icon": "power_off", "color": "#8B4513", "ttlMinutes": 40, "defaultSound": "hazard_alert", "severity": 70 },
+  { "type": "PUBLIC_SAFETY", "parent": null, "label": "Public safety", "speechLabel": "public safety incident", "icon": "groups", "color": "#E67E22", "ttlMinutes": 40, "defaultSound": "hazard_alert", "severity": 65 },
+  { "type": "CUSTOM", "parent": null, "label": "Other hazard", "speechLabel": "hazard", "icon": "help_outline", "color": "#9B59B6", "ttlMinutes": 30, "defaultSound": "hazard_silent", "severity": 40 },
+  { "type": "UNKNOWN", "parent": null, "label": "Unknown hazard", "speechLabel": "unknown hazard", "icon": "help_outline", "color": "#000000", "ttlMinutes": 30, "defaultSound": "hazard_silent", "severity": 10 }
+]

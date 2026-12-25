@@ -1,0 +1,20 @@
+{
+  "datasetVersion": "1",
+  "sourceDumpHash": "d43e87311e8be5a20b508e268da341490f2a1d451d089a865939470535e13316",
+  "schemaVersion": "7",
+  "embeddingProvider": "local-transformers",
+  "embeddingModel": "Xenova/multilingual-e5-small",
+  "embeddingRevision": "e5-passage-query-v1",
+  "embeddingDimensions": 384,
+  "contextRepresentationVersion": "4",
+  "canonicalizerVersion": "7",
+  "reviewed": true,
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "corpusRevision": null,
+  "gateConfig": {
+    "similarityThreshold": 0.01,
+    "minVerifiedNeighbors": 1,
+    "minSkeletonAgreement": 0,
+    "topK": 5
+  }
+}

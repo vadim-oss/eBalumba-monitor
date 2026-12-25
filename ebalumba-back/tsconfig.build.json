@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "test",
+    "dist",
+    "scripts",
+    "tools",
+    "**/*.spec.ts",
+    "src/**/testing/**",
+    "src/**/fixtures/**",
+    "src/**/__fixtures__/**",
+    "src/common/config/integration-test-env.ts"
+  ]
+}

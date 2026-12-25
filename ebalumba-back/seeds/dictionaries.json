@@ -1,0 +1,85 @@
+{
+  "locationRoles": {
+    "target": [
+      "toward",
+      "towards",
+      "heading to",
+      "heading toward",
+      "heading for",
+      "moving to",
+      "moving toward",
+      "moving into",
+      "approaching",
+      "bound for",
+      "in the direction of"
+    ],
+    "bareTarget": ["at", "in", "over", "near", "around", "on", "to", "into"],
+    "origin": ["from", "out of", "coming from", "originating in"],
+    "via": ["via", "through", "past", "by way of"],
+    "crossing": ["across"]
+  },
+  "motionVerbs": ["moving", "heading", "tracking", "drifting", "advancing", "spreading", "travelling", "traveling"],
+  "coursePhrases": ["heading", "moving", "tracking", "course", "on course", "bearing", "in the direction of"],
+  "directionConnectors": ["to", "toward", "towards", "into", "the"],
+  "compassDirections": [
+    { "direction": "NORTH", "phrases": ["north", "northward", "northwards", "northbound", "northern"] },
+    { "direction": "NORTH_EAST", "phrases": ["north east", "north-east", "northeast", "northeastern", "ne"] },
+    { "direction": "EAST", "phrases": ["east", "eastward", "eastwards", "eastbound", "eastern"] },
+    { "direction": "SOUTH_EAST", "phrases": ["south east", "south-east", "southeast", "southeastern", "se"] },
+    { "direction": "SOUTH", "phrases": ["south", "southward", "southwards", "southbound", "southern"] },
+    { "direction": "SOUTH_WEST", "phrases": ["south west", "south-west", "southwest", "southwestern", "sw"] },
+    { "direction": "WEST", "phrases": ["west", "westward", "westwards", "westbound", "western"] },
+    { "direction": "NORTH_WEST", "phrases": ["north west", "north-west", "northwest", "northwestern", "nw"] }
+  ],
+  "replyReferencePhrases": [
+    "same place",
+    "same spot",
+    "same area",
+    "another one",
+    "one more",
+    "changed course",
+    "now heading",
+    "now toward",
+    "update:"
+  ],
+  "instructionPhrases": [
+    "stay indoors",
+    "avoid the area",
+    "move to higher ground",
+    "take shelter",
+    "seek shelter",
+    "shelter in place",
+    "keep away from windows",
+    "do not travel",
+    "boil water before drinking",
+    "follow official instructions"
+  ],
+  "segmentSplitters": {
+    "strong": [";", ".", "!", "?", "…"],
+    "soft": [",", "but", "and", "while"]
+  },
+  "infoWindows": {
+    "durationPrefixes": ["for the next", "over the next", "within the next"],
+    "durationUnits": [
+      { "minutes": 1, "singular": ["minute"], "plural": ["minutes", "min", "mins"] },
+      { "minutes": 60, "singular": ["hour"], "plural": ["hours", "hrs"] },
+      { "minutes": 1440, "singular": ["day"], "plural": ["days"] }
+    ],
+    "untilWords": ["until", "till"],
+    "namedPeriods": [
+      { "phrase": "through tonight", "until": "06:00" },
+      { "phrase": "through this evening", "until": "00:00" },
+      { "phrase": "through tomorrow morning", "until": "12:00", "dayOffset": 1 },
+      { "phrase": "until tomorrow morning", "until": "12:00", "dayOffset": 1 }
+    ],
+    "maxMinutes": 10080
+  },
+  "adminUnitWords": [
+    { "word": "state", "regionType": "STATE" },
+    { "word": "district", "regionType": "DISTRICT" },
+    { "word": "community", "regionType": "COMMUNITY" },
+    { "word": "city", "regionType": "SETTLEMENT" },
+    { "word": "town", "regionType": "SETTLEMENT" },
+    { "word": "village", "regionType": "SETTLEMENT" }
+  ]
+}
