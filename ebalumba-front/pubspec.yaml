@@ -1,0 +1,36 @@
+name: ebalumba_front
+description: Ebalumba client. Official alerts and hazards detected from public sources on one regional map, with live updates, notifications and voice announcements.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  flutter_riverpod: ^2.6.1
+  dio: ^5.8.0+1
+  geolocator: ^13.0.2
+  shared_preferences: ^2.5.3
+  flutter_local_notifications: ^18.0.1
+  flutter_tts: ^4.2.2
+  flutter_map: ^8.2.1
+  latlong2: ^0.9.1
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/map/arcadia_outline.geojson
+    - assets/map/arcadia_place_labels.json

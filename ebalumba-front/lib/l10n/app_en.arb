@@ -1,0 +1,234 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Ebalumba",
+  "@appTitle": {
+    "description": "Application name shown in the window title and app bars."
+  },
+
+  "commonRetry": "Try again",
+  "commonCancel": "Cancel",
+  "commonSaveChanges": "Save changes",
+  "commonContinue": "Continue",
+  "commonSaved": "Saved",
+  "commonNotSelected": "Not selected",
+
+  "onboardingDisclaimer": "Experimental hazard monitoring system. It does not replace official alerts.",
+
+  "homeBackHint": "Press Back again to exit",
+  "homeRefreshTooltip": "Refresh",
+  "homeRefreshFailed": "Could not refresh. Please try again.",
+  "homeSettingsTooltip": "Settings",
+  "homePreferencesLoadFailed": "Could not load the notification settings. Alerts stay silent until they load.",
+  "@homePreferencesLoadFailed": {
+    "description": "Shown above the home screen content while the notification settings could not be loaded; a Try again button follows."
+  },
+  "hazardsLoadFailed": "Could not load hazards. Please try again.",
+  "bootstrapFailed": "Could not read the saved settings.",
+  "@bootstrapFailed": {
+    "description": "Shown on the start screen when the stored settings cannot be read; a Try again button follows."
+  },
+
+  "mapLoading": "Loading map…",
+  "mapUpdating": "Updating map…",
+  "mapUnavailable": "Map data is temporarily unavailable",
+  "mapExpandTooltip": "Expand map",
+  "mapCollapseTooltip": "Collapse map",
+  "mapHeightLabel": "Map height",
+  "mapResizeHint": "Drag to change the map height",
+
+  "threatsEmpty": "No active hazards",
+  "threatsNationwide": "Nationwide",
+  "infoShortLived": "Operational information",
+  "infoLongLived": "Long-term information",
+  "threatTypeUnknown": "Hazard",
+  "@threatTypeUnknown": {
+    "description": "Name of a hazard type that the hazard-type catalogue does not list (or before it is loaded)."
+  },
+  "infoMessageFallback": "Information message",
+  "@infoMessageFallback": {
+    "description": "Title and speech text of an information event that has neither a summary nor item labels."
+  },
+  "threatStatus": "{status, select, active{Active} ended{Ended} stale{Stale} other{Unknown}}",
+  "@threatStatus": {
+    "description": "Lifecycle status of a hazard event in the marker details.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "movementCourse": "Heading {direction, select, NORTH{north} NORTH_EAST{north-east} EAST{east} SOUTH_EAST{south-east} SOUTH{south} SOUTH_WEST{south-west} WEST{west} NORTH_WEST{north-west} other{unknown}}",
+  "@movementCourse": {
+    "description": "Movement direction of a hazard; direction is the API name of the direction.",
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+
+  "speechLanguage": "en-US",
+  "@speechLanguage": {
+    "description": "Text-to-speech language tag matching the language of the speech phrases."
+  },
+  "speechAttention": "Attention. {hazard}.",
+  "@speechAttention": {
+    "description": "Spoken announcement without a region.",
+    "placeholders": {
+      "hazard": {
+        "type": "String"
+      }
+    }
+  },
+  "speechAttentionInRegion": "Attention. {hazard} in {region}.",
+  "@speechAttentionInRegion": {
+    "description": "Spoken announcement of a hazard in a region.",
+    "placeholders": {
+      "hazard": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "officialAlertLevelSpeech": "{level, select, YELLOW{yellow official alert level} other{red official alert level}}",
+  "@officialAlertLevelSpeech": {
+    "description": "Spoken name of a new official alert level (RED or YELLOW).",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+
+  "settingsTitle": "Settings",
+  "settingsRegionTitle": "Alert region",
+  "settingsNotificationsTitle": "Notifications",
+  "settingsNotificationsSummary": "Screen, voice, sound",
+  "settingsSystemNotificationsTitle": "System notifications",
+  "settingsSystemNotificationsSummary": "Show new hazards in your region as system notifications",
+  "settingsSystemNotificationsBlocked": "Notifications are blocked. Allow them for Ebalumba in the system settings.",
+
+  "hazardChannelAlarmName": "Urgent hazards",
+  "hazardChannelAlarmDescription": "Life-threatening hazards in your region, with sound and vibration",
+  "hazardChannelAlertName": "Hazards",
+  "hazardChannelAlertDescription": "New hazards in your region, with sound",
+  "hazardChannelSilentName": "Quiet hazards",
+  "hazardChannelSilentDescription": "Hazards shown without sound",
+  "settingsSaveFailed": "Could not save changes. Please try again.",
+  "settingsLoadFailed": "Could not load settings. Please try again.",
+  "settingsStateRequired": "Select a state first",
+  "territoryWholeState": "{state} · Whole state",
+  "@territoryWholeState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "territoryCommunity": "{state} · {community}",
+  "@territoryCommunity": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "community": {
+        "type": "String"
+      }
+    }
+  },
+  "locationModeManual": "Set manually",
+  "locationModeDetected": "Detected automatically",
+  "locationModeTravelActive": "Travel mode active",
+
+  "regionDetect": "Detect my location",
+  "regionDetecting": "Detecting location…",
+  "regionStateLabel": "State",
+  "regionCommunityLabel": "Community",
+  "regionWholeState": "Whole state",
+  "regionFollowHint": "In travel mode the region is detected automatically from your location.",
+  "regionFollowTitle": "Change the region automatically while travelling",
+  "regionFollowSubtitle": "Works only after you turn it on. Exact coordinates are never sent to the server.",
+  "regionShowMap": "Show map",
+  "regionHideMap": "Hide map",
+  "regionNoGeometry": "Region geometry was not received. Try refreshing.",
+  "regionFoundWholeState": "Found: {state}, whole state",
+  "@regionFoundWholeState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "regionFoundCommunity": "Found: {state}, {community}",
+  "@regionFoundCommunity": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "community": {
+        "type": "String"
+      }
+    }
+  },
+  "regionLoadStatesFailed": "Could not load states. Please try again.",
+  "regionLoadCommunitiesFailed": "Could not load communities. Please try again.",
+  "regionDetectTimeout": "Could not detect your location in time. Please try again.",
+  "regionDetectNoPermission": "No access to location. Allow it or choose the region manually.",
+  "regionDetectNoCoordinates": "Could not get coordinates. Please try again.",
+  "regionDetectOutside": "Your location is outside the supported states. Choose the region manually.",
+  "regionDetectFailed": "Could not detect the region. Please try again.",
+  "regionApproximateLocation": "Location is approximate: the error can be up to 10 km. Check the community.",
+  "settingsUnavailableOnDevice": "These settings are not available on this device",
+
+  "travelTitle": "Travel mode",
+  "travelConsent": "After you save, the app periodically uses your location (precise or approximate), including when it is closed. A persistent notification is shown while the mode is on. Only the state and community are sent to the server. Your route and GPS coordinates are not stored.",
+  "travelEnable": "Turn on",
+  "travelPaused": "Travel mode paused",
+  "travelResume": "Resume",
+  "travelResumeFailed": "Could not resume travel mode",
+  "travelNeedsLocationAccess": "Travel mode needs access to your location",
+  "travelApproximateLocation": "Travel mode will work with approximate location: the error can be up to 10 km.",
+  "travelNeedsRegion": "Could not detect the region. Choose a state manually, then turn on travel mode.",
+  "travelPendingDetection": "The region will update automatically as soon as your location is detected.",
+  "travelLastUpdate": "Last detection: {time}",
+  "@travelLastUpdate": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "travelNotificationStatus": "Updated at {time} · {place}",
+  "@travelNotificationStatus": {
+    "description": "Text of the persistent travel-mode notification after a location fix.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "travelResilienceTitle": "Keep travel mode running",
+  "travelResilienceOptional": "Optional",
+  "travelResilienceBody": "Some phones stop background work to save battery. If that happens, the app shows the notification \"Travel mode stopped by the system\".\n• Turn off battery optimization for Ebalumba.\n• Xiaomi, Redmi, POCO: turn on \"Autostart\" and choose \"No restrictions\" in battery saver.\n• Huawei, Honor: \"App launch\" → manage manually.\n• Samsung: remove Ebalumba from the \"sleeping\" apps.",
+  "travelResilienceBattery": "Battery optimization",
+  "travelResilienceAppSettings": "App settings",
+
+  "regionSelectClear": "Clear",
+  "regionSelectOpen": "Open list",
+  "regionSelectSearch": "Search",
+
+  "preferencesOfficialAlerts": "Official alerts",
+  "preferencesRedLevel": "Red level",
+  "preferencesYellowLevel": "Yellow level",
+  "preferencesHazards": "Hazards",
+  "preferencesInformation": "Information",
+  "preferencesScreen": "screen",
+  "preferencesVoice": "voice",
+  "preferencesSound": "sound"
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts shown by the native travel-mode service and its notifications,
+         which run without the Flutter UI; the Flutter texts are in
+         lib/l10n/app_en.arb. -->
+    <string name="app_name">Ebalumba</string>
+    <string name="travel_notification_title_active">Ebalumba · Travel mode active</string>
+    <string name="travel_notification_action_stop">Stop</string>
+    <string name="travel_notification_title_stopped">Travel mode stopped by the system</string>
+    <string name="travel_notification_text_stopped">The region is not being updated. Tap to resume.</string>
+    <string name="travel_channel_ongoing">Travel mode</string>
+    <string name="travel_channel_alerts">Travel mode stops</string>
+    <string name="travel_status_waiting">Waiting for location…</string>
+    <string name="travel_status_received">Location received</string>
+    <string name="travel_status_stale">No location data</string>
+    <string name="travel_status_no_permission">No access to location</string>
+</resources>
