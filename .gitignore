@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pub-cache/
+.pub/
+
+# Build output
+dist/
+build/
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Test and tool caches
+.jest-cache/
+coverage/
+.cache/
+
+# Environment, logs and CLI reports
+.env
+.env.*
+!.env.example
+logs/
+reports/
+*.log
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.iml
+
+# Flutter platforms this project does not target
+ebalumba-front/ios/
+ebalumba-front/macos/
+ebalumba-front/linux/
+
+# Flutter generated files
+ebalumba-front/windows/flutter/ephemeral/
+ebalumba-front/android/.gradle/
+ebalumba-front/android/local.properties

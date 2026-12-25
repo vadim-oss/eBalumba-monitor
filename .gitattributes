@@ -1,0 +1,27 @@
+# Normalise every text file to LF in the repository and in working trees, so
+# Windows checkouts match Prettier and the Dart/Flutter formatter byte for byte.
+* text=auto eol=lf
+
+# Windows shell scripts need CRLF to run under cmd.exe.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets: never normalised or diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.jar binary
+*.keystore binary
+*.jks binary
+*.onnx binary
+*.bin binary
